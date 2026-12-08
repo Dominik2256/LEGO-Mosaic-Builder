@@ -26,7 +26,6 @@
     body {
       font-family: 'Inter', system-ui, sans-serif;
     }
-    /* Custom subtle scrollbars for dark mode */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -41,7 +40,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #475569;
     }
-    /* Pixelated preview for thumbnails */
     .pixelated {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
@@ -58,7 +56,6 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
-          <!-- Simple LEGO brick SVG icon -->
           <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="8" width="18" height="12" rx="2" />
             <path d="M7 8V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3" />
@@ -87,31 +84,29 @@
   <!-- Main Workspace -->
   <main class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-    <!-- LEFT COLUMN: Source & Controls -->
+    <!-- LEFT COLUMN: Source & Settings -->
     <section class="lg:col-span-4 xl:col-span-3 space-y-5">
 
-      <!-- Card 1: Image Source (Fandom Wiki + Local Upload) -->
+      <!-- Card 1: Image Source -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-semibold text-white uppercase tracking-wider">1. Źródło grafiki</h2>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Fandom Wiki / Plik</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Wiki / Plik / Ctrl+V</span>
         </div>
 
-        <!-- Wiki URL / Page Name Input -->
         <div class="space-y-2">
           <label for="wikiInput" class="block text-xs text-slate-400">Link z Fandom Wiki lub nazwa strony:</label>
           <div class="flex gap-2">
             <input
               id="wikiInput"
               type="text"
-              placeholder="np. Isaac, Monstro, Brimstone lub URL..."
+              placeholder="np. Isaac, Monstro, Brimstone..."
               class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
             />
             <button id="btnFetchWiki" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition shrink-0">
               Pobierz
             </button>
           </div>
-          <!-- Quick presets -->
           <div class="flex flex-wrap gap-1.5 pt-1">
             <span class="text-[11px] text-slate-500 self-center mr-1">Przykłady:</span>
             <button type="button" data-wiki="Isaac" class="quick-wiki text-[11px] px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Isaac</button>
@@ -122,32 +117,28 @@
           </div>
         </div>
 
-        <!-- Status / Loading -->
         <div id="wikiStatus" class="hidden text-xs rounded-xl px-3 py-2 bg-slate-950 border border-slate-800 text-slate-300"></div>
 
-        <!-- Found Wiki Thumbnails -->
         <div id="wikiGalleryWrap" class="hidden space-y-2">
           <p class="text-xs text-slate-400">Znalezione grafiki z infoboxa (kliknij, aby wybrać):</p>
           <div id="wikiGallery" class="grid grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- Divider -->
         <div class="relative flex items-center py-1">
           <div class="flex-grow border-t border-slate-800"></div>
-          <span class="flex-shrink mx-3 text-[11px] text-slate-500 uppercase">lub wgraj z dysku</span>
+          <span class="flex-shrink mx-3 text-[11px] text-slate-500 uppercase">lub plik / Ctrl+V</span>
           <div class="flex-grow border-t border-slate-800"></div>
         </div>
 
-        <!-- Drag & Drop Local File Upload -->
         <label id="dropZone" for="fileInput" class="flex flex-col items-center justify-center gap-1.5 p-4 border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-xl bg-slate-950/60 cursor-pointer transition text-center">
           <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
           <span class="text-xs font-medium text-slate-300">Przeciągnij plik PNG / WEBP / JPG lub kliknij</span>
-          <span class="text-[11px] text-slate-500">Działa w 100% offline w przeglądarce</span>
+          <span class="text-[11px] text-slate-500">Możesz też wkleić obraz ze schowka (Ctrl+V)</span>
           <input id="fileInput" type="file" accept="image/png,image/webp,image/jpeg,image/gif" class="hidden" />
         </label>
       </div>
 
-      <!-- Card 2: Grid & Image Settings -->
+      <!-- Card 2: Board & Image Settings -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-4">
         <h2 class="text-sm font-semibold text-white uppercase tracking-wider">2. Ustawienia płytki i obrazu</h2>
 
@@ -157,28 +148,41 @@
           <button type="button" id="btnSize16" class="size-btn py-2 rounded-xl text-xs font-semibold border transition bg-slate-950 border-slate-800 text-slate-400 hover:text-white">Płytka 16×16</button>
         </div>
 
-        <!-- Toggles -->
-        <div class="space-y-2.5 text-xs">
+        <!-- Frame Settings -->
+        <div class="space-y-2.5 pt-1 border-t border-slate-800 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-300">Szerokość ramki (studów):</span>
+            <div class="flex gap-1">
+              <button type="button" data-frame="0" class="frame-width-btn px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-400 hover:text-white transition">0</button>
+              <button type="button" data-frame="1" class="frame-width-btn px-2.5 py-1 rounded-lg bg-indigo-600 border border-indigo-500 text-white font-semibold transition">1</button>
+              <button type="button" data-frame="2" class="frame-width-btn px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-400 hover:text-white transition">2</button>
+            </div>
+          </div>
+          <div id="frameColorWrap" class="flex items-center justify-between gap-2">
+            <span class="text-slate-300">Kolor ramki:</span>
+            <select id="selectFrameColor" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500 max-w-[170px]"></select>
+          </div>
+        </div>
+
+        <!-- Image Toggles -->
+        <div class="space-y-2.5 pt-1 border-t border-slate-800 text-xs">
           <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <span class="text-slate-300">Dodaj czarną ramkę (1 stud dookoła)</span>
-            <input id="chkFrame" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-500" />
-          </label>
-          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <span class="text-slate-300">Automatycznie przytnij przezroczyste marginesy</span>
+            <span class="text-slate-300">Przytnij przezroczyste marginesy</span>
             <input id="chkAutoCrop" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-500" />
           </label>
           <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <span class="text-slate-300">Zostaw tło odkryte (tylko postać)</span>
-            <input id="chkEmptyBg" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-500" />
-          </label>
-          <div id="bgColorWrap" class="hidden pl-2 pt-1 flex items-center justify-between gap-2">
-            <span class="text-slate-400">Kolor tła:</span>
-            <select id="selectBgColor" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-indigo-500"></select>
-          </div>
-          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <span class="text-slate-300">Wygładzanie przy skalowaniu (portrety)</span>
+            <span class="text-slate-300">Wygładzanie przy skalowaniu</span>
             <input id="chkSmooth" type="checkbox" class="w-4 h-4 rounded accent-indigo-500" />
           </label>
+        </div>
+
+        <!-- Alpha Threshold Slider -->
+        <div class="space-y-1.5 pt-1 border-t border-slate-800">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-300">Próg przezroczystości (Alpha):</span>
+            <span id="alphaVal" class="font-mono font-semibold text-indigo-400">128</span>
+          </div>
+          <input id="rangeAlpha" type="range" min="10" max="250" value="128" class="w-full accent-indigo-500 cursor-pointer" />
         </div>
 
         <!-- Scale Slider -->
@@ -187,10 +191,10 @@
             <span class="text-slate-300">Skala grafiki (studów):</span>
             <span id="scaleVal" class="font-mono font-semibold text-indigo-400">26</span>
           </div>
-          <input id="rangeScale" type="range" min="8" max="30" value="26" class="w-full accent-indigo-500 cursor-pointer" />
+          <input id="rangeScale" type="range" min="6" max="30" value="26" class="w-full accent-indigo-500 cursor-pointer" />
         </div>
 
-        <!-- Position Offset Controls -->
+        <!-- Position Offset -->
         <div class="space-y-2 pt-1 border-t border-slate-800">
           <div class="flex items-center justify-between text-xs">
             <span class="text-slate-300">Pozycja na płytce:</span>
@@ -209,8 +213,12 @@
       <!-- Card 3: Tile Packing Optimization -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
         <h2 class="text-sm font-semibold text-white uppercase tracking-wider">3. Optymalizacja klocków (Tiles)</h2>
-        <p class="text-[11px] text-slate-400">Wybierz rozmiary gładkich płytek LEGO używane przez algorytm łączenia:</p>
+        <p class="text-[11px] text-slate-400">Wybierz dostępne rozmiary gładkich płytek LEGO:</p>
         <div class="grid grid-cols-2 gap-2 text-xs">
+          <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer">
+            <input type="checkbox" id="tile2x4" checked class="tile-opt accent-indigo-500" />
+            <span>2×4 <span class="text-slate-500">(87079)</span></span>
+          </label>
           <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer">
             <input type="checkbox" id="tile2x2" checked class="tile-opt accent-indigo-500" />
             <span>2×2 <span class="text-slate-500">(3068b)</span></span>
@@ -227,80 +235,132 @@
             <input type="checkbox" id="tile1x2" checked class="tile-opt accent-indigo-500" />
             <span>1×2 <span class="text-slate-500">(3069b)</span></span>
           </label>
-          <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-950 border border-slate-800 col-span-2 opacity-80">
+          <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-950 border border-slate-800 opacity-80">
             <input type="checkbox" id="tile1x1" checked disabled class="accent-indigo-500" />
-            <span>1×1 <span class="text-slate-500">(3070b) – wymagany jako bazowy</span></span>
+            <span>1×1 <span class="text-slate-500">(3070b)</span></span>
+          </label>
+        </div>
+
+        <!-- NEW OPTION: Prefer 2x2 squares for background -->
+        <div class="pt-2 border-t border-slate-800">
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-indigo-950/30 border border-indigo-500/30 cursor-pointer select-none">
+            <input type="checkbox" id="chkPreferBg2x2" checked class="mt-0.5 w-4 h-4 rounded accent-indigo-500 shrink-0" />
+            <div class="space-y-0.5">
+              <div class="text-xs font-semibold text-indigo-200">Preferuj kwadraty 2×2 dla tła</div>
+              <p class="text-[11px] text-slate-400 leading-snug">
+                Układa równe kafelki 2×2 na polach tła (wyrównane do siatki wewnętrznej), a przy krawędziach postaci dopełnia mniejszymi płytkami (1×2, 1×1) zamiast długich pasków 2×4/1×4/1×3.
+              </p>
+            </div>
           </label>
         </div>
       </div>
     </section>
 
-    <!-- CENTER/RIGHT COLUMN: Interactive Canvas & Paint Tools -->
+    <!-- CENTER/RIGHT COLUMN: Interactive Editor & BOM -->
     <section class="lg:col-span-8 xl:col-span-9 space-y-6">
 
-      <!-- Canvas Card -->
+      <!-- Canvas & Editor Card -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Interaktywny podgląd płytki</h2>
-            <p class="text-xs text-slate-400">Kliknij lub przeciągnij po planszy, aby ręcznie poprawić piksele.</p>
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Interaktywny edytor płytki</h2>
+            <p class="text-xs text-slate-400">Maluj piksele, wypełniaj tło i sprawdzaj dopasowanie klocków.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
             <label class="flex items-center gap-2 cursor-pointer select-none bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
               <input id="chkShowBorders" type="checkbox" checked class="w-3.5 h-3.5 accent-indigo-500" />
               <span class="text-slate-300">Pokaż granice klocków</span>
             </label>
+            <button id="btnUndo" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 transition" disabled>
+              Cofnij (Ctrl+Z)
+            </button>
             <button id="btnResetManual" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
-              Resetuj ręczne poprawki
+              Resetuj poprawki
             </button>
           </div>
         </div>
 
-        <!-- Paint Palette Toolbar -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
+        <!-- Toolbar: Tools + Background Actions + Palette -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <!-- Tool buttons -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="toolBrush" class="tool-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium transition">Pędzel</button>
+              <button type="button" id="toolBucket" class="tool-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition">Wiadro (Fill)</button>
+              <button type="button" id="toolEraser" class="tool-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 text-slate-300 font-medium transition">Gumka</button>
+
+              <label class="flex items-center gap-1.5 ml-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer select-none">
+                <input id="chkEmptyOnly" type="checkbox" class="w-3.5 h-3.5 rounded accent-indigo-500" />
+                <span class="text-slate-300">Maluj tylko puste pola</span>
+              </label>
+            </div>
+
+            <!-- Background quick actions -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnFillBg" class="px-3 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white font-medium transition">
+                Uzupełnij puste tło
+              </button>
+              <button type="button" id="btnClearBg" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 text-slate-200 font-medium transition">
+                Wyczyść tło
+              </button>
+            </div>
+          </div>
+
+          <!-- Active color info & Swatches -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
             <div class="flex items-center gap-2">
-              <span class="text-slate-400">Aktywne narzędzie:</span>
+              <span class="text-slate-400">Aktywny kolor:</span>
               <span id="activeBrushLabel" class="font-semibold text-white flex items-center gap-1.5">
-                <span id="activeBrushSwatch" class="inline-block w-3.5 h-3.5 rounded border border-slate-600 bg-black"></span>
+                <span class="inline-block w-3.5 h-3.5 rounded border border-slate-500 bg-[#1B2A34]"></span>
                 Black (Czarny)
               </span>
             </div>
-            <button id="btnEraser" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-600/80 text-slate-200 text-xs font-medium transition flex items-center gap-1.5">
-              <span>Gumka (usuń piksel)</span>
-            </button>
           </div>
-          <div id="paletteSwatches" class="flex flex-wrap gap-1.5 pt-1"></div>
+          <div id="paletteSwatches" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Canvas Container + Hover Tooltip -->
-        <div class="relative flex justify-center items-center bg-slate-950 rounded-2xl border border-slate-800 p-2 sm:p-4 overflow-hidden">
+        <!-- Canvas Container -->
+        <div class="flex flex-col items-center bg-slate-950 rounded-2xl border border-slate-800 p-2 sm:p-4 overflow-hidden gap-3">
           <div id="canvasWrapper" class="relative w-full max-w-[700px] aspect-square select-none touch-none">
             <canvas id="mosaicCanvas" class="w-full h-full block rounded-lg cursor-crosshair"></canvas>
-            <!-- Floating Hover Tooltip -->
-            <div id="canvasTooltip" class="hidden pointer-events-none absolute z-20 px-2.5 py-1.5 rounded-lg bg-slate-900/95 border border-slate-700 shadow-xl text-[11px] text-slate-200 whitespace-nowrap"></div>
+          </div>
+
+          <!-- Static Status Bar BELOW the canvas (never obscures drawing) -->
+          <div id="canvasStatusBar" class="w-full max-w-[700px] px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-indigo-400" id="statusCoords">X: —, Y: —</span>
+              <span class="text-slate-600">|</span>
+              <span id="statusRole" class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-400">Najedź na planszę</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="statusColor" class="flex items-center gap-1.5 text-slate-400">Kolor: —</span>
+              <span class="text-slate-600">|</span>
+              <span id="statusTile" class="font-mono text-slate-400">Klocek: —</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- BOM (Bill of Materials) Card -->
+      <!-- BOM (Bill of Materials) & Cost Estimate Card -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Lista części (BOM) do zamówienia</h2>
+            <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Lista części (BOM) i szacowany koszt</h2>
             <p class="text-xs text-slate-400">Zoptymalizowana lista płytek LEGO Tile gotowa do wrzucenia na BrickLink.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs">
-              Łącznie klocków: <span id="statTotalBricks" class="font-bold text-indigo-400 ml-1">0</span>
+              Klocki: <span id="statTotalBricks" class="font-bold text-indigo-400 ml-1">0</span>
             </div>
             <div class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs">
-              Unikalnych pozycji (lots): <span id="statUniqueLots" class="font-bold text-emerald-400 ml-1">0</span>
+              Pozycje (lots): <span id="statUniqueLots" class="font-bold text-sky-400 ml-1">0</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-emerald-950/50 border border-emerald-700/50 text-xs">
+              Szacowany koszt (z płytką): <span id="statTotalCost" class="font-bold text-emerald-400 ml-1">0.00 PLN</span>
             </div>
           </div>
         </div>
 
-        <!-- Table -->
         <div class="overflow-x-auto rounded-xl border border-slate-800 max-h-[420px] overflow-y-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead class="bg-slate-950 text-slate-400 sticky top-0 z-10">
@@ -308,26 +368,31 @@
                 <th class="py-2.5 px-3 font-medium">Kolor LEGO</th>
                 <th class="py-2.5 px-3 font-medium">Typ klocka (BrickLink ID)</th>
                 <th class="py-2.5 px-3 font-medium text-right">Ilość (szt.)</th>
+                <th class="py-2.5 px-3 font-medium text-right">Szac. koszt (PLN)</th>
               </tr>
             </thead>
             <tbody id="bomTableBody" class="divide-y divide-slate-800/80 bg-slate-900/50">
               <tr>
-                <td colspan="3" class="py-8 text-center text-slate-500">Wybierz grafikę lub kliknij planszę, aby wygenerować listę części.</td>
+                <td colspan="4" class="py-8 text-center text-slate-500">Wybierz grafikę lub kliknij planszę, aby wygenerować listę części.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- Bottom Action Buttons -->
-        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
-          <button id="btnCopyXmlBottom" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium transition flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-            <span>Kopiuj XML na BrickLink</span>
-          </button>
-          <button id="btnDownloadPngBottom" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-medium transition flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span>Pobierz instrukcję (PNG)</span>
-          </button>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <p class="text-[11px] text-slate-500">
+            * Ceny są orientacyjne na podstawie średnich stawek polskich sklepów BrickLink (płytka 32×32 ≈ 32.00 PLN, 16×16 ≈ 12.00 PLN).
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnCopyXmlBottom" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>Kopiuj XML na BrickLink</span>
+            </button>
+            <button id="btnDownloadPngBottom" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-medium transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Pobierz instrukcję (PNG)</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -335,9 +400,9 @@
 
   <script>
     /**
-- =========================================================================
-- 1. LEGO TILE COLOR PALETTE (28 official, widely available BrickLink colors)
-- =========================================================================
+     * =========================================================================
+     * 1. LEGO TILE COLOR PALETTE (28 BrickLink colors) & TILE TYPES
+     * =========================================================================
      */
     const LEGO_COLORS = [
       { id: 11,  en: 'Black',              pl: 'Czarny',                 hex: '#1B2A34' },
@@ -368,64 +433,74 @@
       { id: 89,  en: 'Dark Purple',        pl: 'Ciemnofioletowy',        hex: '#3F3691' },
       { id: 154, en: 'Lavender',           pl: 'Lawendowy',              hex: '#E1D5ED' },
       { id: 220, en: 'Coral',              pl: 'Koralowy',               hex: '#FF698F' },
-    ].map(c => {
-      const r = parseInt(c.hex.slice(1, 3), 16);
-      const g = parseInt(c.hex.slice(3, 5), 16);
-      const b = parseInt(c.hex.slice(5, 7), 16);
-      return { ...c, r, g, b };
-    });
+    ].map(c => ({
+      ...c,
+      r: parseInt(c.hex.slice(1, 3), 16),
+      g: parseInt(c.hex.slice(3, 5), 16),
+      b: parseInt(c.hex.slice(5, 7), 16),
+    }));
 
     const COLOR_MAP = new Map(LEGO_COLORS.map(c => [c.id, c]));
 
     /**
-- Tile definitions for greedy packing
+     * Tile definitions with BrickLink part IDs and average unit prices in PLN
      */
     const TILE_TYPES = {
-      '2x2': { w: 2, h: 2, partId: '3068b', label: 'Tile 2x2' },
-      '1x4': { w: 4, h: 1, partId: '2431',  label: 'Tile 1x4' },
-      '1x3': { w: 3, h: 1, partId: '63864', label: 'Tile 1x3' },
-      '1x2': { w: 2, h: 1, partId: '3069b', label: 'Tile 1x2' },
-      '1x1': { w: 1, h: 1, partId: '3070b', label: 'Tile 1x1' },
+      '2x4': { w: 4, h: 2, partId: '87079', label: 'Tile 2x4', unitPricePln: 0.65 },
+      '2x2': { w: 2, h: 2, partId: '3068b', label: 'Tile 2x2', unitPricePln: 0.35 },
+      '1x4': { w: 4, h: 1, partId: '2431',  label: 'Tile 1x4', unitPricePln: 0.32 },
+      '1x3': { w: 3, h: 1, partId: '63864', label: 'Tile 1x3', unitPricePln: 0.28 },
+      '1x2': { w: 2, h: 1, partId: '3069b', label: 'Tile 1x2', unitPricePln: 0.22 },
+      '1x1': { w: 1, h: 1, partId: '3070b', label: 'Tile 1x1', unitPricePln: 0.18 },
     };
 
+    const BASEPLATE_PRICE_PLN = { 32: 32.0, 16: 12.0 };
+
     /**
-- =========================================================================
-- 2. APPLICATION STATE
-- =========================================================================
+     * =========================================================================
+     * 2. APPLICATION STATE
+     * =========================================================================
      */
     const state = {
-      boardSize: 32,          // 32 or 16
-      addFrame: true,         // 1-stud black border
-      autoCrop: true,         // Trim transparent borders of source image
-      emptyBg: true,          // Leave transparent areas as bare baseplate
-      bgColorId: 1,           // White by default when emptyBg is false
-      smoothScaling: false,   // Nearest-neighbor by default
-      scale: 26,              // Target max dimension in studs
+      boardSize: 32,
+      frameWidth: 1,           // 0, 1, or 2
+      frameColorId: 11,        // Black
+      autoCrop: true,
+      smoothScaling: false,
+      alphaThreshold: 128,
+      scale: 26,
       offsetX: 0,
       offsetY: 0,
       showBorders: true,
+      preferBg2x2: true,       // NEW: Prefer aligned 2x2 squares for background
       allowedTiles: {
+        '2x4': true,
         '2x2': true,
         '1x4': true,
         '1x3': true,
         '1x2': true,
         '1x1': true,
       },
-      sourceImage: null,      // HTMLImageElement
+      sourceImage: null,
       sourceName: 'isaac-mosaic',
-      grid: [],               // 2D array [y][x] of BrickLink colorId or null
-      manualOverrides: new Map(), // key "x,y" -> colorId | null
-      packedTiles: [],        // Array of { x, y, w, h, colorId, partId, label }
-      tileLookup: [],         // 2D array [y][x] -> reference to packedTile
-      bom: [],                // Aggregated BOM list
-      activeBrush: 11,        // Black (11) or null (Eraser)
+      grid: [],                // 2D [y][x] of BrickLink colorId | null
+      bgMask: [],              // 2D [y][x] of boolean (true = background tile)
+      manualOverrides: new Map(), // key "x,y" -> { colorId: number|null, isBg: boolean }
+      undoStack: [],           // Stack of serialized manualOverrides snapshots
+      packedTiles: [],
+      tileLookup: [],
+      bom: [],
+      activeTool: 'brush',     // 'brush' | 'bucket' | 'eraser'
+      activeColor: 11,         // BrickLink colorId
+      emptyOnly: false,        // Paint only empty cells (for brush & bucket)
       isPointerDown: false,
+      strokeDirty: false,
     };
 
     /**
-- =========================================================================
-- 3. DOM REFERENCES
-- =========================================================================
+     * =========================================================================
+     * 3. DOM REFERENCES
+     * =========================================================================
      */
     const el = {
       wikiInput: document.getElementById('wikiInput'),
@@ -437,12 +512,12 @@
       fileInput: document.getElementById('fileInput'),
       btnSize32: document.getElementById('btnSize32'),
       btnSize16: document.getElementById('btnSize16'),
-      chkFrame: document.getElementById('chkFrame'),
+      selectFrameColor: document.getElementById('selectFrameColor'),
+      frameColorWrap: document.getElementById('frameColorWrap'),
       chkAutoCrop: document.getElementById('chkAutoCrop'),
-      chkEmptyBg: document.getElementById('chkEmptyBg'),
-      bgColorWrap: document.getElementById('bgColorWrap'),
-      selectBgColor: document.getElementById('selectBgColor'),
       chkSmooth: document.getElementById('chkSmooth'),
+      rangeAlpha: document.getElementById('rangeAlpha'),
+      alphaVal: document.getElementById('alphaVal'),
       rangeScale: document.getElementById('rangeScale'),
       scaleVal: document.getElementById('scaleVal'),
       offsetVal: document.getElementById('offsetVal'),
@@ -451,25 +526,40 @@
       btnMoveUp: document.getElementById('btnMoveUp'),
       btnMoveDown: document.getElementById('btnMoveDown'),
       btnMoveCenter: document.getElementById('btnMoveCenter'),
+      chkPreferBg2x2: document.getElementById('chkPreferBg2x2'),
       chkShowBorders: document.getElementById('chkShowBorders'),
+      btnUndo: document.getElementById('btnUndo'),
       btnResetManual: document.getElementById('btnResetManual'),
-      paletteSwatches: document.getElementById('paletteSwatches'),
+      toolBrush: document.getElementById('toolBrush'),
+      toolBucket: document.getElementById('toolBucket'),
+      toolEraser: document.getElementById('toolEraser'),
+      chkEmptyOnly: document.getElementById('chkEmptyOnly'),
+      btnFillBg: document.getElementById('btnFillBg'),
+      btnClearBg: document.getElementById('btnClearBg'),
       activeBrushLabel: document.getElementById('activeBrushLabel'),
-      btnEraser: document.getElementById('btnEraser'),
+      paletteSwatches: document.getElementById('paletteSwatches'),
       canvas: document.getElementById('mosaicCanvas'),
       canvasWrapper: document.getElementById('canvasWrapper'),
-      canvasTooltip: document.getElementById('canvasTooltip'),
+      statusCoords: document.getElementById('statusCoords'),
+      statusRole: document.getElementById('statusRole'),
+      statusColor: document.getElementById('statusColor'),
+      statusTile: document.getElementById('statusTile'),
       statTotalBricks: document.getElementById('statTotalBricks'),
       statUniqueLots: document.getElementById('statUniqueLots'),
+      statTotalCost: document.getElementById('statTotalCost'),
       bomTableBody: document.getElementById('bomTableBody'),
       toastContainer: document.getElementById('toastContainer'),
     };
 
     /**
-- =========================================================================
-- 4. UTILITY FUNCTIONS (Toasts, Color Distance, Clipboard)
-- =========================================================================
+     * =========================================================================
+     * 4. UTILITIES (Formatting, Toasts, Color Distance, Clipboard, Undo)
+     * =========================================================================
      */
+    function formatPln(value) {
+      return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' PLN';
+    }
+
     function showToast(message, type = 'info') {
       const toast = document.createElement('div');
       const colors = {
@@ -480,24 +570,16 @@
       toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
       toast.textContent = message;
       el.toastContainer.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
-
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
       setTimeout(() => {
         toast.classList.add('translate-y-2', 'opacity-0');
         setTimeout(() => toast.remove(), 300);
-      }, 3200);
+      }, 3000);
     }
 
-    /**
-- Perceptual weighted RGB color distance (Redmean approximation)
-     */
     function findNearestLegoColor(r, g, b) {
       let bestColor = LEGO_COLORS[0];
       let minDist = Infinity;
-
       for (let i = 0; i < LEGO_COLORS.length; i++) {
         const c = LEGO_COLORS[i];
         const rmean = (r + c.r) * 0.5;
@@ -513,32 +595,51 @@
       return bestColor.id;
     }
 
-    /**
-- Reliable copy to clipboard (uses execCommand for iframe compatibility)
-     */
     function copyTextToClipboard(text) {
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
       textarea.style.left = '-9999px';
-      textarea.style.top = '0';
       document.body.appendChild(textarea);
       textarea.focus();
       textarea.select();
       let success = false;
       try {
         success = document.execCommand('copy');
-      } catch (err) {
+      } catch (_) {
         success = false;
       }
       document.body.removeChild(textarea);
       return success;
     }
 
+    function isFrameCell(x, y) {
+      const fw = state.frameWidth;
+      if (fw <= 0) return false;
+      const s = state.boardSize;
+      return x < fw || y < fw || x >= s - fw || y >= s - fw;
+    }
+
+    function pushUndoSnapshot() {
+      const snapshot = Array.from(state.manualOverrides.entries()).map(([k, v]) => [k, { ...v }]);
+      state.undoStack.push(snapshot);
+      if (state.undoStack.length > 40) state.undoStack.shift();
+      el.btnUndo.disabled = state.undoStack.length === 0;
+    }
+
+    function performUndo() {
+      if (state.undoStack.length === 0) return;
+      const prev = state.undoStack.pop();
+      state.manualOverrides = new Map(prev);
+      el.btnUndo.disabled = state.undoStack.length === 0;
+      rebuildAll();
+      showToast('Cofnięto ostatnią zmianę.', 'info');
+    }
+
     /**
-- =========================================================================
-- 5. FANDOM WIKI API FETCHER & LOCAL FILE LOADER
-- =========================================================================
+     * =========================================================================
+     * 5. FANDOM WIKI API FETCHER, LOCAL FILE & CLIPBOARD PASTE (Ctrl+V)
+     * =========================================================================
      */
     function extractPageName(input) {
       let val = input.trim();
@@ -547,13 +648,9 @@
         if (val.startsWith('http://') || val.startsWith('https://')) {
           const url = new URL(val);
           const match = url.pathname.match(/\/wiki\/(.+)$/);
-          if (match && match[1]) {
-            val = decodeURIComponent(match[1]);
-          }
+          if (match && match[1]) val = decodeURIComponent(match[1]);
         }
-      } catch (_) {
-        // Fallback to raw string
-      }
+      } catch (_) {}
       return val.replace(/^\/+|\/+$/g, '');
     }
 
@@ -562,9 +659,7 @@
       let url = rawUrl.trim();
       if (url.startsWith('//')) url = 'https:' + url;
       if (!url.startsWith('http')) return null;
-      // Remove wikia scale-to-width-down suffix to get original crisp sprite
-      url = url.replace(/\/scale-to-width-down\/\d+/, '');
-      return url;
+      return url.replace(/\/scale-to-width-down\/\d+/, '');
     }
 
     async function fetchFromWiki(rawInput) {
@@ -585,42 +680,39 @@
         const res = await fetch(apiUrl);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        if (data.error) throw new Error(data.error.info || 'Nie znaleziono strony na Wiki.');
 
-        if (data.error) {
-          throw new Error(data.error.info || 'Nie znaleziono takiej strony na Wiki.');
-        }
-
-        const htmlText = data.parse?.text?.['*'] || '';
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(htmlText, 'text/html');
-
-        // Primary selector: .infobox2-slide img, with fallbacks
-        let imgs = Array.from(doc.querySelectorAll('.infobox2-slide img'));
+        const doc = new DOMParser().parseFromString(data.parse?.text?.['*'] || '', 'text/html');
+        let imgs = Array.from(doc.querySelectorAll('.infobox2-slide img, .portable-infobox img, .pi-image-thumbnail'));
         if (imgs.length === 0) {
-          imgs = Array.from(doc.querySelectorAll('.portable-infobox img, .pi-image-thumbnail'));
-        }
-        if (imgs.length === 0) {
-          // Last resort: first few content images
-          imgs = Array.from(doc.querySelectorAll('img.mw-file-element')).slice(0, 6);
+          imgs = Array.from(doc.querySelectorAll('img.mw-file-element')).slice(0, 10);
         }
 
         const uniqueUrls = [];
         const seen = new Set();
 
         for (const img of imgs) {
+          // Filter out tiny UI icons / letter badges (< 16px)
+          const attrW = parseInt(img.getAttribute('width') || '0', 10);
+          const attrH = parseInt(img.getAttribute('height') || '0', 10);
+          if ((attrW > 0 && attrW < 16) || (attrH > 0 && attrH < 16)) continue;
+
           const rawSrc = img.getAttribute('data-src') || img.getAttribute('src');
           const cleanUrl = normalizeWikiaImgUrl(rawSrc);
-          if (cleanUrl && !seen.has(cleanUrl) && !cleanUrl.includes('data:image')) {
-            seen.add(cleanUrl);
-            uniqueUrls.push({
-              url: cleanUrl,
-              alt: img.getAttribute('alt') || img.getAttribute('data-image-name') || 'Grafika',
-            });
-          }
+          if (!cleanUrl || seen.has(cleanUrl) || cleanUrl.includes('data:image')) continue;
+
+          const lowerUrl = cleanUrl.toLowerCase();
+          if (lowerUrl.includes('heart_icon') || lowerUrl.includes('dlc_') || lowerUrl.includes('stat_')) continue;
+
+          seen.add(cleanUrl);
+          uniqueUrls.push({
+            url: cleanUrl,
+            alt: img.getAttribute('alt') || img.getAttribute('data-image-name') || 'Grafika',
+          });
         }
 
         if (uniqueUrls.length === 0) {
-          el.wikiStatus.textContent = 'Nie znaleziono grafik w infoboxie tej strony. Spróbuj wgrać plik ręcznie.';
+          el.wikiStatus.textContent = 'Nie znaleziono odpowiednich grafik. Wgraj plik z dysku lub użyj Ctrl+V.';
           return;
         }
 
@@ -632,22 +724,16 @@
           const proxiedUrl = `https://wsrv.nl/?url=${encodeURIComponent(item.url)}&output=png`;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'group relative aspect-square rounded-xl bg-slate-950 border border-slate-800 hover:border-indigo-500 p-2 flex flex-col items-center justify-center overflow-hidden transition';
+          btn.className = 'group relative aspect-square rounded-xl bg-slate-950 border border-slate-800 hover:border-indigo-500 p-2 flex items-center justify-center overflow-hidden transition';
           btn.title = item.alt;
-          btn.innerHTML = `
-            <img src="${proxiedUrl}" alt="${item.alt}" crossorigin="anonymous" class="max-w-full max-h-full object-contain pixelated group-hover:scale-105 transition" />
-          `;
+          btn.innerHTML = `<img src="${proxiedUrl}" alt="${item.alt}" crossorigin="anonymous" class="max-w-full max-h-full object-contain pixelated group-hover:scale-105 transition" />`;
           btn.addEventListener('click', () => {
             el.wikiGallery.querySelectorAll('button').forEach(b => b.classList.remove('ring-2', 'ring-indigo-500', 'border-indigo-500'));
             btn.classList.add('ring-2', 'ring-indigo-500', 'border-indigo-500');
             loadImageFromUrl(proxiedUrl, `${state.sourceName}_${idx + 1}`);
           });
           el.wikiGallery.appendChild(btn);
-
-          // Automatically load the first found image
-          if (idx === 0) {
-            btn.click();
-          }
+          if (idx === 0) btn.click();
         });
 
         showToast(`Znaleziono ${uniqueUrls.length} grafik(i) dla „${pageName}”.`, 'success');
@@ -664,13 +750,15 @@
         state.sourceImage = img;
         if (labelName) state.sourceName = labelName;
         state.manualOverrides.clear();
+        state.undoStack = [];
+        el.btnUndo.disabled = true;
         state.offsetX = 0;
         state.offsetY = 0;
         updateOffsetLabel();
         rebuildAll();
       };
       img.onerror = () => {
-        showToast('Błąd ładowania obrazka przez proxy CORS. Spróbuj wgrać plik z dysku.', 'error');
+        showToast('Błąd ładowania obrazka przez proxy. Wgraj plik z dysku lub użyj Ctrl+V.', 'error');
       };
       img.src = url;
     }
@@ -685,27 +773,46 @@
         const img = new Image();
         img.onload = () => {
           state.sourceImage = img;
-          state.sourceName = file.name.replace(/\.[^.]+$/, '');
+          state.sourceName = (file.name || 'wklejony_obraz').replace(/\.[^.]+$/, '');
           state.manualOverrides.clear();
+          state.undoStack = [];
+          el.btnUndo.disabled = true;
           state.offsetX = 0;
           state.offsetY = 0;
           updateOffsetLabel();
           rebuildAll();
-          showToast(`Wczytano plik: ${file.name}`, 'success');
+          showToast(`Wczytano grafikę: ${state.sourceName}`, 'success');
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
+    // Paste image directly from clipboard (Ctrl+V)
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            loadLocalFile(file);
+            e.preventDefault();
+            break;
+          }
+        }
+      }
+    });
+
     /**
-- =========================================================================
-- 6. IMAGE PROCESSING -> 32x32 / 16x16 LEGO GRID
-- =========================================================================
+     * =========================================================================
+     * 6. GRID GENERATION (Image + Frame + Manual Overrides & bgMask)
+     * =========================================================================
      */
     function generateGridFromImage() {
       const size = state.boardSize;
-      const grid = Array.from({ length: size }, () => Array(size).fill(state.emptyBg ? null : state.bgColorId));
+      const grid = Array.from({ length: size }, () => Array(size).fill(null));
+      const bgMask = Array.from({ length: size }, () => Array(size).fill(false));
 
       if (state.sourceImage) {
         const img = state.sourceImage;
@@ -717,15 +824,13 @@
 
         let sx = 0, sy = 0, sw = offCanvas.width, sh = offCanvas.height;
 
-        // Auto-crop transparent margins
         if (state.autoCrop && sw > 0 && sh > 0) {
           try {
             const imgData = offCtx.getImageData(0, 0, sw, sh).data;
             let minX = sw, minY = sh, maxX = -1, maxY = -1;
             for (let y = 0; y < sh; y++) {
               for (let x = 0; x < sw; x++) {
-                const alpha = imgData[(y * sw + x) * 4 + 3];
-                if (alpha > 20) {
+                if (imgData[(y * sw + x) * 4 + 3] >= Math.min(20, state.alphaThreshold)) {
                   if (x < minX) minX = x;
                   if (x > maxX) maxX = x;
                   if (y < minY) minY = y;
@@ -734,17 +839,13 @@
               }
             }
             if (maxX >= minX && maxY >= minY) {
-              sx = minX;
-              sy = minY;
+              sx = minX; sy = minY;
               sw = maxX - minX + 1;
               sh = maxY - minY + 1;
             }
-          } catch (err) {
-            console.warn('Auto-crop skipped:', err);
-          }
+          } catch (_) {}
         }
 
-        // Compute target dimensions preserving aspect ratio
         const targetMax = state.scale;
         let tw, th;
         if (sw >= sh) {
@@ -755,7 +856,6 @@
           tw = Math.max(1, Math.round((sw / sh) * targetMax));
         }
 
-        // Draw scaled sprite onto small temp canvas
         const tmpCanvas = document.createElement('canvas');
         tmpCanvas.width = tw;
         tmpCanvas.height = th;
@@ -764,8 +864,6 @@
         tmpCtx.drawImage(offCanvas, sx, sy, sw, sh, 0, 0, tw, th);
 
         const scaledData = tmpCtx.getImageData(0, 0, tw, th).data;
-
-        // Center inside board + apply user offset
         const startX = Math.floor((size - tw) / 2) + state.offsetX;
         const startY = Math.floor((size - th) / 2) + state.offsetY;
 
@@ -774,45 +872,43 @@
             const gx = startX + x;
             const gy = startY + y;
             if (gx < 0 || gx >= size || gy < 0 || gy >= size) continue;
-
             const idx = (y * tw + x) * 4;
-            const r = scaledData[idx];
-            const g = scaledData[idx + 1];
-            const b = scaledData[idx + 2];
-            const a = scaledData[idx + 3];
-
-            if (a >= 128) {
-              grid[gy][gx] = findNearestLegoColor(r, g, b);
+            if (scaledData[idx + 3] >= state.alphaThreshold) {
+              grid[gy][gx] = findNearestLegoColor(scaledData[idx], scaledData[idx + 1], scaledData[idx + 2]);
             }
           }
         }
       }
 
-      // Add 1-stud black border frame if enabled
-      if (state.addFrame) {
-        for (let i = 0; i < size; i++) {
-          grid[0][i] = 11;
-          grid[size - 1][i] = 11;
-          grid[i][0] = 11;
-          grid[i][size - 1] = 11;
+      // Draw frame border (width 0, 1, or 2)
+      if (state.frameWidth > 0) {
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            if (isFrameCell(x, y)) {
+              grid[y][x] = state.frameColorId;
+              bgMask[y][x] = false;
+            }
+          }
         }
       }
 
-      // Apply manual user brush overrides
-      state.manualOverrides.forEach((colorId, key) => {
+      // Apply manual user overrides (including background fills)
+      state.manualOverrides.forEach((entry, key) => {
         const [mx, my] = key.split(',').map(Number);
         if (mx >= 0 && mx < size && my >= 0 && my < size) {
-          grid[my][mx] = colorId;
+          grid[my][mx] = entry.colorId;
+          bgMask[my][mx] = entry.colorId !== null && Boolean(entry.isBg) && !isFrameCell(mx, my);
         }
       });
 
       state.grid = grid;
+      state.bgMask = bgMask;
     }
 
     /**
-- =========================================================================
-- 7. GREEDY RECTANGLE PACKING (2x2, 1x4, 1x3, 1x2, 1x1)
-- =========================================================================
+     * =========================================================================
+     * 7. TILE PACKING ALGORITHM (with dedicated 2x2 aligned background mode)
+     * =========================================================================
      */
     function packTiles() {
       const size = state.boardSize;
@@ -820,9 +916,93 @@
       const tiles = [];
       const lookup = Array.from({ length: size }, () => Array(size).fill(null));
 
-      // Build ordered candidate shapes based on enabled checkboxes
+      const useBg2x2Mode = state.preferBg2x2 && state.allowedTiles['2x2'];
+
+      function placeTile(x, y, w, h, colorId, key) {
+        const def = TILE_TYPES[key];
+        const tile = { x, y, w, h, colorId, partId: def.partId, label: def.label };
+        tiles.push(tile);
+        for (let dy = 0; dy < h; dy++) {
+          for (let dx = 0; dx < w; dx++) {
+            visited[y + dy][x + dx] = true;
+            lookup[y + dy][x + dx] = tile;
+          }
+        }
+      }
+
+      function canPlace(x, y, w, h, colorId, requireBgState) {
+        if (x + w > size || y + h > size) return false;
+        for (let dy = 0; dy < h; dy++) {
+          for (let dx = 0; dx < w; dx++) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (visited[ny][nx] || state.grid[ny][nx] !== colorId) return false;
+            if (requireBgState !== null && state.bgMask[ny][nx] !== requireBgState) return false;
+          }
+        }
+        return true;
+      }
+
+      // --- A) BACKGROUND PACKING WHEN "Preferuj kwadraty 2x2 dla tła" IS ON ---
+      if (useBg2x2Mode) {
+        const offset = state.frameWidth;
+        const limit = size - offset;
+
+        // Pass 1: Aligned 2x2 grid relative to inner area (offset = frameWidth)
+        for (let y = offset; y <= limit - 2; y += 2) {
+          for (let x = offset; x <= limit - 2; x += 2) {
+            const c = state.grid[y][x];
+            if (c !== null && state.bgMask[y][x] && !visited[y][x]) {
+              if (canPlace(x, y, 2, 2, c, true)) {
+                placeTile(x, y, 2, 2, c, '2x2');
+              }
+            }
+          }
+        }
+
+        // Pass 2: Greedy 2x2 on any remaining unaligned 2x2 background pockets
+        for (let y = 0; y <= size - 2; y++) {
+          for (let x = 0; x <= size - 2; x++) {
+            const c = state.grid[y][x];
+            if (c !== null && state.bgMask[y][x] && !visited[y][x]) {
+              if (canPlace(x, y, 2, 2, c, true)) {
+                placeTile(x, y, 2, 2, c, '2x2');
+              }
+            }
+          }
+        }
+
+        // Pass 3: Remaining background edge gaps -> only 1x2 (if enabled) and 1x1
+        const bgEdgeShapes = [];
+        if (state.allowedTiles['1x2']) {
+          bgEdgeShapes.push({ w: 2, h: 1, key: '1x2' });
+          bgEdgeShapes.push({ w: 1, h: 2, key: '1x2' });
+        }
+        bgEdgeShapes.push({ w: 1, h: 1, key: '1x1' });
+
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const c = state.grid[y][x];
+            if (c === null || !state.bgMask[y][x] || visited[y][x]) continue;
+            for (const s of bgEdgeShapes) {
+              if (canPlace(x, y, s.w, s.h, c, true)) {
+                placeTile(x, y, s.w, s.h, c, s.key);
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      // --- B) STANDARD PACKING FOR FOREGROUND, FRAME (AND ALL CELLS IF 2x2 BG IS OFF) ---
       const shapes = [];
-      if (state.allowedTiles['2x2']) shapes.push({ w: 2, h: 2, key: '2x2' });
+      if (state.allowedTiles['2x4']) {
+        shapes.push({ w: 4, h: 2, key: '2x4' });
+        shapes.push({ w: 2, h: 4, key: '2x4' });
+      }
+      if (state.allowedTiles['2x2']) {
+        shapes.push({ w: 2, h: 2, key: '2x2' });
+      }
       if (state.allowedTiles['1x4']) {
         shapes.push({ w: 4, h: 1, key: '1x4' });
         shapes.push({ w: 1, h: 4, key: '1x4' });
@@ -837,42 +1017,15 @@
       }
       shapes.push({ w: 1, h: 1, key: '1x1' });
 
-      function canPlace(x, y, w, h, colorId) {
-        if (x + w > size || y + h > size) return false;
-        for (let dy = 0; dy < h; dy++) {
-          for (let dx = 0; dx < w; dx++) {
-            if (visited[y + dy][x + dx] || state.grid[y + dy][x + dx] !== colorId) {
-              return false;
-            }
-          }
-        }
-        return true;
-      }
+      const requireBg = useBg2x2Mode ? false : null;
 
       for (let y = 0; y < size; y++) {
         for (let x = 0; x < size; x++) {
-          const colorId = state.grid[y][x];
-          if (colorId === null || visited[y][x]) continue;
-
+          const c = state.grid[y][x];
+          if (c === null || visited[y][x]) continue;
           for (const s of shapes) {
-            if (canPlace(x, y, s.w, s.h, colorId)) {
-              const def = TILE_TYPES[s.key];
-              const tile = {
-                x,
-                y,
-                w: s.w,
-                h: s.h,
-                colorId,
-                partId: def.partId,
-                label: def.label,
-              };
-              tiles.push(tile);
-              for (let dy = 0; dy < s.h; dy++) {
-                for (let dx = 0; dx < s.w; dx++) {
-                  visited[y + dy][x + dx] = true;
-                  lookup[y + dy][x + dx] = tile;
-                }
-              }
+            if (canPlace(x, y, s.w, s.h, c, requireBg)) {
+              placeTile(x, y, s.w, s.h, c, s.key);
               break;
             }
           }
@@ -889,10 +1042,12 @@
       for (const t of state.packedTiles) {
         const key = `${t.colorId}_${t.partId}`;
         if (!counts.has(key)) {
+          const def = Object.values(TILE_TYPES).find(d => d.partId === t.partId);
           counts.set(key, {
             colorId: t.colorId,
             partId: t.partId,
             label: t.label,
+            unitPricePln: def ? def.unitPricePln : 0.25,
             qty: 0,
           });
         }
@@ -906,9 +1061,9 @@
     }
 
     /**
-- =========================================================================
-- 8. CANVAS RENDERING (Interactive Preview & High-Res PNG Export)
-- =========================================================================
+     * =========================================================================
+     * 8. CANVAS RENDERING & BOM TABLE
+     * =========================================================================
      */
     function renderBoardToCanvas(canvas, pixelSize, isExport = false) {
       const ctx = canvas.getContext('2d');
@@ -923,25 +1078,20 @@
       const boardPx = pixelSize - margin * 2;
       const cell = boardPx / size;
 
-      // Background
       ctx.fillStyle = isExport ? '#0f172a' : '#020617';
       ctx.fillRect(0, 0, pixelSize, pixelSize);
 
-      // Baseplate surface (Light Bluish Gray subtle tone)
       ctx.fillStyle = '#334155';
       ctx.fillRect(margin, margin, boardPx, boardPx);
 
-      // Draw subtle studs on empty baseplate cells
+      // Empty studs
       for (let y = 0; y < size; y++) {
         for (let x = 0; x < size; x++) {
           const cx = margin + x * cell;
           const cy = margin + y * cell;
-
-          // Subtle grid cell background
           ctx.fillStyle = '#3f4c5e';
           ctx.fillRect(cx + 0.5, cy + 0.5, cell - 1, cell - 1);
 
-          // Stud circle
           ctx.beginPath();
           ctx.arc(cx + cell / 2, cy + cell / 2, cell * 0.27, 0, Math.PI * 2);
           ctx.fillStyle = '#4e5d72';
@@ -952,20 +1102,18 @@
         }
       }
 
-      // Draw packed LEGO Tiles
+      // Packed LEGO Tiles
       for (const tile of state.packedTiles) {
         const color = COLOR_MAP.get(tile.colorId) || LEGO_COLORS[0];
         const tx = margin + tile.x * cell;
         const ty = margin + tile.y * cell;
         const tw = tile.w * cell;
         const th = tile.h * cell;
-        const pad = state.showBorders ? Math.max(0.6, cell * 0.035) : 0;
+        const pad = (state.showBorders || isExport) ? Math.max(0.6, cell * 0.035) : 0;
 
-        // Main tile body
         ctx.fillStyle = color.hex;
         ctx.fillRect(tx + pad, ty + pad, tw - pad * 2, th - pad * 2);
 
-        // Subtle glossy top-left bevel & bottom-right shadow
         if (state.showBorders || isExport) {
           ctx.strokeStyle = 'rgba(255,255,255,0.22)';
           ctx.lineWidth = Math.max(0.8, cell * 0.04);
@@ -984,12 +1132,10 @@
         }
       }
 
-      // Outer border of baseplate
       ctx.strokeStyle = '#64748b';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(margin, margin, boardPx, boardPx);
 
-      // Coordinate labels 1..N on all 4 sides
       const fontSize = Math.max(8, Math.min(13, Math.floor(cell * 0.48)));
       ctx.font = `600 ${fontSize}px Inter, sans-serif`;
       ctx.fillStyle = '#94a3b8';
@@ -999,10 +1145,8 @@
       for (let i = 0; i < size; i++) {
         const label = String(i + 1);
         const pos = margin + i * cell + cell / 2;
-        // Top & Bottom
         ctx.fillText(label, pos, margin / 2);
         ctx.fillText(label, pos, pixelSize - margin / 2);
-        // Left & Right
         ctx.fillText(label, margin / 2, pos);
         ctx.fillText(label, pixelSize - margin / 2, pos);
       }
@@ -1019,13 +1163,18 @@
     }
 
     function renderBomTable() {
+      const tilesCost = state.bom.reduce((sum, item) => sum + item.qty * item.unitPricePln, 0);
+      const baseplateCost = BASEPLATE_PRICE_PLN[state.boardSize] || 32.0;
+      const totalCost = tilesCost + baseplateCost;
+
       el.statTotalBricks.textContent = state.packedTiles.length;
       el.statUniqueLots.textContent = state.bom.length;
+      el.statTotalCost.textContent = formatPln(totalCost);
 
       if (state.bom.length === 0) {
         el.bomTableBody.innerHTML = `
           <tr>
-            <td colspan="3" class="py-8 text-center text-slate-500">Brak klocków na planszy. Wybierz grafikę lub namaluj piksele.</td>
+            <td colspan="4" class="py-8 text-center text-slate-500">Brak klocków na planszy. Wybierz grafikę lub namaluj piksele.</td>
           </tr>
         `;
         return;
@@ -1033,6 +1182,7 @@
 
       el.bomTableBody.innerHTML = state.bom.map(item => {
         const c = COLOR_MAP.get(item.colorId) || LEGO_COLORS[0];
+        const rowCost = item.qty * item.unitPricePln;
         return `
           <tr class="hover:bg-slate-800/40 transition">
             <td class="py-2.5 px-3">
@@ -1048,6 +1198,7 @@
               <span class="font-mono text-xs px-2 py-1 rounded-lg bg-slate-950 border border-slate-800 text-indigo-300">${item.label} (${item.partId})</span>
             </td>
             <td class="py-2.5 px-3 text-right font-mono font-bold text-white">${item.qty}</td>
+            <td class="py-2.5 px-3 text-right font-mono text-emerald-400">${formatPln(rowCost)}</td>
           </tr>
         `;
       }).join('');
@@ -1061,11 +1212,183 @@
     }
 
     /**
-- =========================================================================
-- 9. EXPORT: BRICKLINK XML & PRINTABLE PNG INSTRUCTION
-- =========================================================================
+     * =========================================================================
+     * 9. INTERACTIVE EDITING (Brush, Flood Fill, Eraser, Fill/Clear Bg, Status)
+     * =========================================================================
      */
-    function generateBrickLinkXml() {
+    function getCellFromPointerEvent(e) {
+      const rect = el.canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const { margin, cell } = lastLayoutMetrics;
+      const gx = Math.floor((px - margin) / cell);
+      const gy = Math.floor((py - margin) / cell);
+      if (gx < 0 || gx >= state.boardSize || gy < 0 || gy >= state.boardSize) return null;
+      return { gx, gy };
+    }
+
+    function applyBrushAt(gx, gy) {
+      const current = state.grid[gy][gx];
+      const key = `${gx},${gy}`;
+
+      if (state.activeTool === 'eraser') {
+        if (current === null) return false;
+        state.manualOverrides.set(key, { colorId: null, isBg: false });
+        state.grid[gy][gx] = null;
+        state.bgMask[gy][gx] = false;
+        return true;
+      }
+
+      if (state.emptyOnly && current !== null) return false;
+      if (current === state.activeColor && (!state.emptyOnly || state.bgMask[gy][gx])) return false;
+
+      const markAsBg = state.emptyOnly && current === null && !isFrameCell(gx, gy);
+      state.manualOverrides.set(key, { colorId: state.activeColor, isBg: markAsBg });
+      state.grid[gy][gx] = state.activeColor;
+      state.bgMask[gy][gx] = markAsBg;
+      return true;
+    }
+
+    function applyFloodFill(startX, startY) {
+      const targetColor = state.grid[startY][startX];
+      if (state.emptyOnly && targetColor !== null) return;
+      if (targetColor === state.activeColor) return;
+
+      pushUndoSnapshot();
+      const size = state.boardSize;
+      const queue = [[startX, startY]];
+      const seen = new Set([`${startX},${startY}`]);
+      const markAsBg = state.emptyOnly && targetColor === null;
+
+      while (queue.length > 0) {
+        const [x, y] = queue.shift();
+        const isBgCell = markAsBg && !isFrameCell(x, y);
+        state.grid[y][x] = state.activeColor;
+        state.bgMask[y][x] = isBgCell;
+        state.manualOverrides.set(`${x},${y}`, { colorId: state.activeColor, isBg: isBgCell });
+
+        const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        for (const [dx, dy] of dirs) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || nx >= size || ny < 0 || ny >= size) continue;
+          const nKey = `${nx},${ny}`;
+          if (seen.has(nKey)) continue;
+          if (state.grid[ny][nx] === targetColor) {
+            seen.add(nKey);
+            queue.push([nx, ny]);
+          }
+        }
+      }
+
+      packTiles();
+      renderInteractiveCanvas();
+      renderBomTable();
+    }
+
+    function updateStatusBar(gx, gy) {
+      if (gx === null || gy === null) {
+        el.statusCoords.textContent = 'X: —, Y: —';
+        el.statusRole.textContent = 'Najedź na planszę';
+        el.statusRole.className = 'px-2 py-0.5 rounded-md bg-slate-800 text-slate-400';
+        el.statusColor.innerHTML = 'Kolor: —';
+        el.statusTile.textContent = 'Klocek: —';
+        return;
+      }
+
+      el.statusCoords.textContent = `X: ${gx + 1}, Y: ${gy + 1}`;
+      const colorId = state.grid[gy][gx];
+      const tile = state.tileLookup[gy]?.[gx];
+
+      if (colorId === null) {
+        el.statusRole.textContent = 'Puste pole';
+        el.statusRole.className = 'px-2 py-0.5 rounded-md bg-slate-800 text-slate-400';
+        el.statusColor.innerHTML = 'Kolor: brak';
+        el.statusTile.textContent = 'Klocek: brak';
+        return;
+      }
+
+      if (isFrameCell(gx, gy)) {
+        el.statusRole.textContent = 'Ramka';
+        el.statusRole.className = 'px-2 py-0.5 rounded-md bg-amber-950/70 text-amber-300 border border-amber-700/40';
+      } else if (state.bgMask[gy][gx]) {
+        el.statusRole.textContent = 'Tło';
+        el.statusRole.className = 'px-2 py-0.5 rounded-md bg-indigo-950/70 text-indigo-300 border border-indigo-700/40';
+      } else {
+        el.statusRole.textContent = 'Postać';
+        el.statusRole.className = 'px-2 py-0.5 rounded-md bg-emerald-950/70 text-emerald-300 border border-emerald-700/40';
+      }
+
+      const c = COLOR_MAP.get(colorId);
+      el.statusColor.innerHTML = `<span class="w-3 h-3 rounded-sm border border-slate-500 inline-block" style="background:${c.hex}"></span> <span>${c.en} (${c.pl})</span>`;
+      el.statusTile.textContent = tile ? `${tile.label} (${tile.partId})` : '—';
+    }
+
+    el.canvas.addEventListener('pointerdown', (e) => {
+      const hit = getCellFromPointerEvent(e);
+      if (!hit) return;
+
+      if (state.activeTool === 'bucket') {
+        applyFloodFill(hit.gx, hit.gy);
+        updateStatusBar(hit.gx, hit.gy);
+        return;
+      }
+
+      pushUndoSnapshot();
+      state.isPointerDown = true;
+      state.strokeDirty = false;
+      el.canvas.setPointerCapture(e.pointerId);
+      if (applyBrushAt(hit.gx, hit.gy)) {
+        state.strokeDirty = true;
+        packTiles();
+        renderInteractiveCanvas();
+        renderBomTable();
+      }
+      updateStatusBar(hit.gx, hit.gy);
+    });
+
+    el.canvas.addEventListener('pointermove', (e) => {
+      const hit = getCellFromPointerEvent(e);
+      if (!hit) {
+        updateStatusBar(null, null);
+        return;
+      }
+
+      if (state.isPointerDown && state.activeTool !== 'bucket') {
+        if (applyBrushAt(hit.gx, hit.gy)) {
+          state.strokeDirty = true;
+          packTiles();
+          renderInteractiveCanvas();
+          renderBomTable();
+        }
+      }
+      updateStatusBar(hit.gx, hit.gy);
+    });
+
+    el.canvas.addEventListener('pointerup', () => {
+      if (state.isPointerDown && !state.strokeDirty) {
+        // Remove unused undo snapshot if nothing actually changed
+        state.undoStack.pop();
+        el.btnUndo.disabled = state.undoStack.length === 0;
+      }
+      state.isPointerDown = false;
+    });
+
+    el.canvas.addEventListener('pointerleave', () => {
+      state.isPointerDown = false;
+      updateStatusBar(null, null);
+    });
+
+    /**
+     * =========================================================================
+     * 10. EXPORT: BRICKLINK XML & PRINTABLE PNG WITH LEGEND
+     * =========================================================================
+     */
+    function handleCopyXml() {
+      if (state.bom.length === 0) {
+        showToast('Lista części jest pusta – najpierw wygeneruj mozaikę.', 'error');
+        return;
+      }
       const itemsXml = state.bom.map(item => (
         `  <ITEM>\n` +
         `    <ITEMTYPE>P</ITEMTYPE>\n` +
@@ -1075,21 +1398,8 @@
         `  </ITEM>`
       )).join('\n');
 
-      return `<INVENTORY>\n${itemsXml}\n</INVENTORY>`;
-    }
-
-    function handleCopyXml() {
-      if (state.bom.length === 0) {
-        showToast('Lista części jest pusta – najpierw wygeneruj mozaikę.', 'error');
-        return;
-      }
-      const xml = generateBrickLinkXml();
-      const ok = copyTextToClipboard(xml);
-      if (ok) {
-        showToast('Skopiowano XML! Wklej go na BrickLink w Wanted List → Upload.', 'success');
-      } else {
-        showToast('Nie udało się skopiować do schowka.', 'error');
-      }
+      const ok = copyTextToClipboard(`<INVENTORY>\n${itemsXml}\n</INVENTORY>`);
+      showToast(ok ? 'Skopiowano XML! Wklej go na BrickLink w Wanted List → Upload.' : 'Błąd kopiowania do schowka.', ok ? 'success' : 'error');
     }
 
     function handleDownloadPng() {
@@ -1098,136 +1408,80 @@
         return;
       }
 
-      const exportCanvas = document.createElement('canvas');
-      const boardSizePx = 1600;
+      const boardSizePx = 1400;
       const headerH = 100;
+      const cols = 3;
+      const rows = Math.ceil(state.bom.length / cols);
+      const legendH = Math.max(120, 60 + rows * 36 + 30);
+
+      const exportCanvas = document.createElement('canvas');
       exportCanvas.width = boardSizePx;
-      exportCanvas.height = boardSizePx + headerH;
+      exportCanvas.height = headerH + boardSizePx + legendH;
 
       const ctx = exportCanvas.getContext('2d');
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
 
-      // Draw header info
+      // Header
       ctx.fillStyle = '#f8fafc';
-      ctx.font = '700 34px Inter, sans-serif';
+      ctx.font = '700 32px Inter, sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`Isaac LEGO Mosaic (${state.boardSize}x${state.boardSize}) — ${state.sourceName}`, 48, 42);
+      ctx.fillText(`Isaac LEGO Mosaic (${state.boardSize}x${state.boardSize}) — ${state.sourceName}`, 44, 38);
 
+      const tilesCost = state.bom.reduce((s, i) => s + i.qty * i.unitPricePln, 0);
+      const totalCost = tilesCost + (BASEPLATE_PRICE_PLN[state.boardSize] || 32.0);
       ctx.fillStyle = '#94a3b8';
-      ctx.font = '500 22px Inter, sans-serif';
-      ctx.fillText(`Klocki: ${state.packedTiles.length} szt.  |  Pozycje (lots): ${state.bom.length}  |  Granice płytek LEGO Tile`, 48, 78);
+      ctx.font = '500 20px Inter, sans-serif';
+      ctx.fillText(`Klocki: ${state.packedTiles.length} szt.  |  Pozycje: ${state.bom.length}  |  Szac. koszt z płytką: ${formatPln(totalCost)}`, 44, 74);
 
-      // Render high-res board onto temporary canvas and copy below header
+      // High-res board
       const tempBoard = document.createElement('canvas');
-      const prevBorders = state.showBorders;
-      state.showBorders = true;
       renderBoardToCanvas(tempBoard, boardSizePx, true);
-      state.showBorders = prevBorders;
-
       ctx.drawImage(tempBoard, 0, headerH);
+
+      // Legend section
+      const legendY = headerH + boardSizePx + 24;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '700 22px Inter, sans-serif';
+      ctx.fillText('Legenda części (BrickLink):', 44, legendY);
+
+      const colW = (boardSizePx - 88) / cols;
+      ctx.font = '500 17px Inter, sans-serif';
+      state.bom.forEach((item, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = 44 + col * colW;
+        const y = legendY + 34 + row * 34;
+        const c = COLOR_MAP.get(item.colorId) || LEGO_COLORS[0];
+
+        ctx.fillStyle = c.hex;
+        ctx.fillRect(x, y - 10, 20, 20);
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y - 10, 20, 20);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText(`${item.qty}×  ${item.label} (${item.partId}) — ${c.en}`, x + 30, y);
+      });
 
       const link = document.createElement('a');
       link.download = `isaac-lego-${state.sourceName}-${state.boardSize}x${state.boardSize}.png`;
       link.href = exportCanvas.toDataURL('image/png');
       link.click();
-      showToast('Pobrano instrukcję PNG w wysokiej rozdzielczości!', 'success');
+      showToast('Pobrano instrukcję PNG z legendą części!', 'success');
     }
 
     /**
-- =========================================================================
-- 10. INTERACTIVE CANVAS PAINTING & TOOLTIP
-- =========================================================================
-     */
-    function getCellFromPointerEvent(e) {
-      const rect = el.canvas.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      const py = e.clientY - rect.top;
-      const { margin, cell } = lastLayoutMetrics;
-      const gx = Math.floor((px - margin) / cell);
-      const gy = Math.floor((py - margin) / cell);
-      if (gx < 0 || gx >= state.boardSize || gy < 0 || gy >= state.boardSize) {
-        return null;
-      }
-      return { gx, gy, px, py };
-    }
-
-    function paintCell(gx, gy) {
-      const key = `${gx},${gy}`;
-      if (state.grid[gy][gx] === state.activeBrush) return;
-      state.manualOverrides.set(key, state.activeBrush);
-      state.grid[gy][gx] = state.activeBrush;
-      packTiles();
-      renderInteractiveCanvas();
-      renderBomTable();
-    }
-
-    el.canvas.addEventListener('pointerdown', (e) => {
-      state.isPointerDown = true;
-      el.canvas.setPointerCapture(e.pointerId);
-      const hit = getCellFromPointerEvent(e);
-      if (hit) paintCell(hit.gx, hit.gy);
-    });
-
-    el.canvas.addEventListener('pointermove', (e) => {
-      const hit = getCellFromPointerEvent(e);
-      if (!hit) {
-        el.canvasTooltip.classList.add('hidden');
-        return;
-      }
-
-      if (state.isPointerDown) {
-        paintCell(hit.gx, hit.gy);
-      }
-
-      // Update floating tooltip
-      const tile = state.tileLookup[hit.gy]?.[hit.gx];
-      const coords = `X: ${hit.gx + 1}, Y: ${hit.gy + 1}`;
-      if (tile) {
-        const c = COLOR_MAP.get(tile.colorId);
-        el.canvasTooltip.innerHTML = `
-          <div class="font-mono text-indigo-300">${coords}</div>
-          <div class="flex items-center gap-1.5 mt-0.5">
-            <span class="w-2.5 h-2.5 rounded-sm border border-slate-500 inline-block" style="background:${c.hex}"></span>
-            <span>${c.en} (${c.pl})</span>
-          </div>
-          <div class="text-slate-400 mt-0.5">${tile.label} (${tile.partId})</div>
-        `;
-      } else {
-        el.canvasTooltip.innerHTML = `
-          <div class="font-mono text-slate-400">${coords}</div>
-          <div class="text-slate-500">Pusta płytka bazowa</div>
-        `;
-      }
-
-      el.canvasTooltip.classList.remove('hidden');
-      const tipX = Math.min(el.canvasWrapper.clientWidth - 165, hit.px + 14);
-      const tipY = Math.max(8, hit.py - 54);
-      el.canvasTooltip.style.left = `${Math.max(8, tipX)}px`;
-      el.canvasTooltip.style.top = `${tipY}px`;
-    });
-
-    el.canvas.addEventListener('pointerup', () => {
-      state.isPointerDown = false;
-    });
-    el.canvas.addEventListener('pointerleave', () => {
-      state.isPointerDown = false;
-      el.canvasTooltip.classList.add('hidden');
-    });
-
-    /**
-- =========================================================================
-- 11. UI INITIALIZATION & EVENT BINDINGS
-- =========================================================================
+     * =========================================================================
+     * 11. UI INITIALIZATION & EVENT BINDINGS
+     * =========================================================================
      */
     function initPaletteUI() {
-      // Fill background color dropdown
-      el.selectBgColor.innerHTML = LEGO_COLORS.map(c =>
-        `<option value="${c.id}" ${c.id === 1 ? 'selected' : ''}>${c.en} (${c.pl})</option>`
+      el.selectFrameColor.innerHTML = LEGO_COLORS.map(c =>
+        `<option value="${c.id}" ${c.id === 11 ? 'selected' : ''}>${c.en} (${c.pl})</option>`
       ).join('');
 
-      // Fill interactive brush swatches
       el.paletteSwatches.innerHTML = '';
       LEGO_COLORS.forEach(c => {
         const btn = document.createElement('button');
@@ -1235,24 +1489,35 @@
         btn.title = `${c.en} (${c.pl})`;
         btn.className = 'w-6 h-6 rounded-md border border-slate-600 hover:scale-110 transition shadow-sm';
         btn.style.backgroundColor = c.hex;
-        btn.addEventListener('click', () => setActiveBrush(c.id));
+        btn.addEventListener('click', () => {
+          state.activeColor = c.id;
+          if (state.activeTool === 'eraser') setActiveTool('brush');
+          updateActiveColorLabel();
+        });
         el.paletteSwatches.appendChild(btn);
       });
     }
 
-    function setActiveBrush(colorId) {
-      state.activeBrush = colorId;
-      if (colorId === null) {
-        el.activeBrushLabel.innerHTML = `<span class="text-rose-400">Gumka (usuwanie pikseli)</span>`;
-        el.btnEraser.classList.add('ring-2', 'ring-rose-500', 'bg-rose-600/80');
-      } else {
-        const c = COLOR_MAP.get(colorId);
-        el.activeBrushLabel.innerHTML = `
-          <span class="inline-block w-3.5 h-3.5 rounded border border-slate-500" style="background:${c.hex}"></span>
-          <span>${c.en} (${c.pl})</span>
-        `;
-        el.btnEraser.classList.remove('ring-2', 'ring-rose-500', 'bg-rose-600/80');
-      }
+    function updateActiveColorLabel() {
+      const c = COLOR_MAP.get(state.activeColor) || LEGO_COLORS[0];
+      el.activeBrushLabel.innerHTML = `
+        <span class="inline-block w-3.5 h-3.5 rounded border border-slate-500" style="background:${c.hex}"></span>
+        <span>${c.en} (${c.pl})</span>
+      `;
+    }
+
+    function setActiveTool(tool) {
+      state.activeTool = tool;
+      const map = { brush: el.toolBrush, bucket: el.toolBucket, eraser: el.toolEraser };
+      Object.entries(map).forEach(([k, btn]) => {
+        if (k === tool) {
+          btn.className = k === 'eraser'
+            ? 'tool-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white font-medium transition'
+            : 'tool-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium transition';
+        } else {
+          btn.className = 'tool-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition';
+        }
+      });
     }
 
     function updateOffsetLabel() {
@@ -1261,31 +1526,29 @@
 
     function setBoardSize(newSize) {
       state.boardSize = newSize;
-      const maxScale = newSize - (state.addFrame ? 2 : 0);
+      const maxScale = Math.max(6, newSize - state.frameWidth * 2);
       el.rangeScale.max = String(maxScale);
       if (state.scale > maxScale) {
         state.scale = maxScale;
         el.rangeScale.value = String(maxScale);
         el.scaleVal.textContent = String(maxScale);
       }
-
-      if (newSize === 32) {
-        el.btnSize32.className = 'size-btn py-2 rounded-xl text-xs font-semibold border transition bg-indigo-600 border-indigo-500 text-white';
-        el.btnSize16.className = 'size-btn py-2 rounded-xl text-xs font-semibold border transition bg-slate-950 border-slate-800 text-slate-400 hover:text-white';
-      } else {
-        el.btnSize16.className = 'size-btn py-2 rounded-xl text-xs font-semibold border transition bg-indigo-600 border-indigo-500 text-white';
-        el.btnSize32.className = 'size-btn py-2 rounded-xl text-xs font-semibold border transition bg-slate-950 border-slate-800 text-slate-400 hover:text-white';
-      }
+      el.btnSize32.className = newSize === 32
+        ? 'size-btn py-2 rounded-xl text-xs font-semibold border transition bg-indigo-600 border-indigo-500 text-white'
+        : 'size-btn py-2 rounded-xl text-xs font-semibold border transition bg-slate-950 border-slate-800 text-slate-400 hover:text-white';
+      el.btnSize16.className = newSize === 16
+        ? 'size-btn py-2 rounded-xl text-xs font-semibold border transition bg-indigo-600 border-indigo-500 text-white'
+        : 'size-btn py-2 rounded-xl text-xs font-semibold border transition bg-slate-950 border-slate-800 text-slate-400 hover:text-white';
 
       state.manualOverrides.clear();
+      state.undoStack = [];
+      el.btnUndo.disabled = true;
       rebuildAll();
     }
 
-    // Event Listeners
+    // Wiki & File events
     el.btnFetchWiki.addEventListener('click', () => fetchFromWiki(el.wikiInput.value));
-    el.wikiInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') fetchFromWiki(el.wikiInput.value);
-    });
+    el.wikiInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') fetchFromWiki(el.wikiInput.value); });
     document.querySelectorAll('.quick-wiki').forEach(btn => {
       btn.addEventListener('click', () => {
         el.wikiInput.value = btn.dataset.wiki;
@@ -1293,54 +1556,37 @@
       });
     });
 
-    // Local file upload & drag-drop
-    el.fileInput.addEventListener('change', (e) => {
-      if (e.target.files?.[0]) loadLocalFile(e.target.files[0]);
-    });
-    el.dropZone.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      el.dropZone.classList.add('border-indigo-500', 'bg-indigo-500/10');
-    });
-    el.dropZone.addEventListener('dragleave', () => {
-      el.dropZone.classList.remove('border-indigo-500', 'bg-indigo-500/10');
-    });
+    el.fileInput.addEventListener('change', (e) => { if (e.target.files?.[0]) loadLocalFile(e.target.files[0]); });
+    el.dropZone.addEventListener('dragover', (e) => { e.preventDefault(); el.dropZone.classList.add('border-indigo-500', 'bg-indigo-500/10'); });
+    el.dropZone.addEventListener('dragleave', () => { el.dropZone.classList.remove('border-indigo-500', 'bg-indigo-500/10'); });
     el.dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
       el.dropZone.classList.remove('border-indigo-500', 'bg-indigo-500/10');
       if (e.dataTransfer.files?.[0]) loadLocalFile(e.dataTransfer.files[0]);
     });
 
-    // Board & Image settings
+    // Settings events
     el.btnSize32.addEventListener('click', () => setBoardSize(32));
     el.btnSize16.addEventListener('click', () => setBoardSize(16));
 
-    el.chkFrame.addEventListener('change', () => {
-      state.addFrame = el.chkFrame.checked;
-      rebuildAll();
-    });
-    el.chkAutoCrop.addEventListener('change', () => {
-      state.autoCrop = el.chkAutoCrop.checked;
-      rebuildAll();
-    });
-    el.chkEmptyBg.addEventListener('change', () => {
-      state.emptyBg = el.chkEmptyBg.checked;
-      el.bgColorWrap.classList.toggle('hidden', state.emptyBg);
-      rebuildAll();
-    });
-    el.selectBgColor.addEventListener('change', () => {
-      state.bgColorId = Number(el.selectBgColor.value);
-      rebuildAll();
-    });
-    el.chkSmooth.addEventListener('change', () => {
-      state.smoothScaling = el.chkSmooth.checked;
-      rebuildAll();
+    document.querySelectorAll('.frame-width-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.frameWidth = Number(btn.dataset.frame);
+        document.querySelectorAll('.frame-width-btn').forEach(b => {
+          b.className = Number(b.dataset.frame) === state.frameWidth
+            ? 'frame-width-btn px-2.5 py-1 rounded-lg bg-indigo-600 border border-indigo-500 text-white font-semibold transition'
+            : 'frame-width-btn px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-400 hover:text-white transition';
+        });
+        el.frameColorWrap.classList.toggle('hidden', state.frameWidth === 0);
+        rebuildAll();
+      });
     });
 
-    el.rangeScale.addEventListener('input', () => {
-      state.scale = Number(el.rangeScale.value);
-      el.scaleVal.textContent = String(state.scale);
-      rebuildAll();
-    });
+    el.selectFrameColor.addEventListener('change', () => { state.frameColorId = Number(el.selectFrameColor.value); rebuildAll(); });
+    el.chkAutoCrop.addEventListener('change', () => { state.autoCrop = el.chkAutoCrop.checked; rebuildAll(); });
+    el.chkSmooth.addEventListener('change', () => { state.smoothScaling = el.chkSmooth.checked; rebuildAll(); });
+    el.rangeAlpha.addEventListener('input', () => { state.alphaThreshold = Number(el.rangeAlpha.value); el.alphaVal.textContent = String(state.alphaThreshold); rebuildAll(); });
+    el.rangeScale.addEventListener('input', () => { state.scale = Number(el.rangeScale.value); el.scaleVal.textContent = String(state.scale); rebuildAll(); });
 
     el.btnMoveLeft.addEventListener('click', () => { state.offsetX--; updateOffsetLabel(); rebuildAll(); });
     el.btnMoveRight.addEventListener('click', () => { state.offsetX++; updateOffsetLabel(); rebuildAll(); });
@@ -1348,20 +1594,8 @@
     el.btnMoveDown.addEventListener('click', () => { state.offsetY++; updateOffsetLabel(); rebuildAll(); });
     el.btnMoveCenter.addEventListener('click', () => { state.offsetX = 0; state.offsetY = 0; updateOffsetLabel(); rebuildAll(); });
 
-    el.chkShowBorders.addEventListener('change', () => {
-      state.showBorders = el.chkShowBorders.checked;
-      renderInteractiveCanvas();
-    });
-    el.btnResetManual.addEventListener('click', () => {
-      state.manualOverrides.clear();
-      rebuildAll();
-      showToast('Zresetowano ręczne poprawki.', 'info');
-    });
-
-    el.btnEraser.addEventListener('click', () => setActiveBrush(null));
-
-    // Tile packing checkboxes
-    ['2x2', '1x4', '1x3', '1x2'].forEach(key => {
+    // Tile packing & 2x2 background preference
+    ['2x4', '2x2', '1x4', '1x3', '1x2'].forEach(key => {
       const chk = document.getElementById(`tile${key}`);
       chk.addEventListener('change', () => {
         state.allowedTiles[key] = chk.checked;
@@ -1371,19 +1605,93 @@
       });
     });
 
+    el.chkPreferBg2x2.addEventListener('change', () => {
+      state.preferBg2x2 = el.chkPreferBg2x2.checked;
+      packTiles();
+      renderInteractiveCanvas();
+      renderBomTable();
+    });
+
+    // Editor toolbar events
+    el.toolBrush.addEventListener('click', () => setActiveTool('brush'));
+    el.toolBucket.addEventListener('click', () => setActiveTool('bucket'));
+    el.toolEraser.addEventListener('click', () => setActiveTool('eraser'));
+    el.chkEmptyOnly.addEventListener('change', () => { state.emptyOnly = el.chkEmptyOnly.checked; });
+    el.chkShowBorders.addEventListener('change', () => { state.showBorders = el.chkShowBorders.checked; renderInteractiveCanvas(); });
+
+    el.btnFillBg.addEventListener('click', () => {
+      pushUndoSnapshot();
+      const size = state.boardSize;
+      let filled = 0;
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          if (!isFrameCell(x, y) && state.grid[y][x] === null) {
+            state.manualOverrides.set(`${x},${y}`, { colorId: state.activeColor, isBg: true });
+            filled++;
+          }
+        }
+      }
+      if (filled === 0) {
+        state.undoStack.pop();
+        el.btnUndo.disabled = state.undoStack.length === 0;
+        showToast('Brak pustych pól do wypełnienia.', 'info');
+        return;
+      }
+      rebuildAll();
+      showToast(`Uzupełniono tło (${filled} pól).`, 'success');
+    });
+
+    el.btnClearBg.addEventListener('click', () => {
+      let hasBg = false;
+      for (let y = 0; y < state.boardSize; y++) {
+        for (let x = 0; x < state.boardSize; x++) {
+          if (state.bgMask[y][x]) { hasBg = true; break; }
+        }
+        if (hasBg) break;
+      }
+      if (!hasBg) {
+        showToast('Brak pól oznaczonych jako tło.', 'info');
+        return;
+      }
+      pushUndoSnapshot();
+      for (let y = 0; y < state.boardSize; y++) {
+        for (let x = 0; x < state.boardSize; x++) {
+          if (state.bgMask[y][x]) {
+            state.manualOverrides.delete(`${x},${y}`);
+          }
+        }
+      }
+      rebuildAll();
+      showToast('Wyczyszczono tło.', 'info');
+    });
+
+    el.btnUndo.addEventListener('click', performUndo);
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        performUndo();
+      }
+    });
+
+    el.btnResetManual.addEventListener('click', () => {
+      if (state.manualOverrides.size === 0) return;
+      pushUndoSnapshot();
+      state.manualOverrides.clear();
+      rebuildAll();
+      showToast('Zresetowano ręczne poprawki i tło.', 'info');
+    });
+
     // Export buttons
     document.getElementById('btnCopyXmlTop').addEventListener('click', handleCopyXml);
     document.getElementById('btnCopyXmlBottom').addEventListener('click', handleCopyXml);
     document.getElementById('btnDownloadPngTop').addEventListener('click', handleDownloadPng);
     document.getElementById('btnDownloadPngBottom').addEventListener('click', handleDownloadPng);
 
-    // Responsive canvas redraw on window resize
-    window.addEventListener('resize', () => {
-      renderInteractiveCanvas();
-    });
+    window.addEventListener('resize', () => renderInteractiveCanvas());
 
-    // Boot application
+    // Boot
     initPaletteUI();
+    updateActiveColorLabel();
     rebuildAll();
   </script>
 </body>
